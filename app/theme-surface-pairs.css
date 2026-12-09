@@ -1,0 +1,510 @@
+/* Explicit surface/ink pairs where legacy fixed panels meet the app theme. */
+@media screen {
+  :root {
+    --school-surface:#eaf3fff0;
+    --school-card:#fffc;
+    --school-chip:#d8e8fc;
+    --school-chip-ink:#1e4278;
+    --school-active:#244b88;
+    --school-active-ink:#fff;
+    --school-stage-ink:#e9eef4;
+    --school-stage-muted:#c7d2dc;
+  }
+  :root[data-site-theme=dark] {
+    --school-surface:#131f33f5;
+    --school-card:#233349ed;
+    --school-chip:#344d72;
+    --school-chip-ink:#e5efff;
+    --school-active:#b9d8fc;
+    --school-active-ink:#152d4e;
+  }
+  .talas-liquid .tool-school {
+    background:var(--school-surface);
+    color:var(--lg-ink);
+    border:1px solid var(--lg-edge);
+    border-radius:var(--lg-radius);
+    box-shadow:var(--lg-shadow);
+  }
+  .talas-liquid .tool-school :is(.section-head h2,.tool-lesson h3) {color:var(--lg-ink);text-shadow:none}
+  .talas-liquid .tool-school :is(.section-head p,.tool-lesson p,.cutting-filters label,.cutting-picker) {
+    color:var(--lg-muted);text-shadow:none;font-size:.9rem;line-height:1.55
+  }
+  .talas-liquid .tool-school .section-head .eyebrow {color:var(--lg-focus);text-shadow:none}
+  .talas-liquid .tool-school .tool-lesson {
+    background:var(--school-card);
+    color:var(--lg-ink);
+    border-color:var(--lg-edge);
+    box-shadow:var(--lg-hairlight);
+  }
+  .talas-liquid .tool-school .tool-lesson .stage-pill {
+    background:var(--school-chip);
+    color:var(--school-chip-ink);
+    text-shadow:none;
+  }
+  .talas-liquid .tool-school .cutting-families button {
+    background:var(--school-card);
+    color:var(--lg-ink);
+    border-color:var(--lg-line);
+    border-radius:var(--lg-pill);
+  }
+  .talas-liquid .tool-school .cutting-families button[aria-pressed=true],
+  .talas-liquid .workspace-frame .tool-school .cutting-lesson-actions .button[aria-pressed=true] {
+    background:var(--school-active);
+    color:var(--school-active-ink);
+    border-color:var(--lg-edge);
+    text-shadow:none;
+  }
+  .talas-liquid .tool-school .cutting-stage {
+    /* The 3B scene is intentionally dark in either mode. */
+    color-scheme:dark;--lg-ink:var(--school-stage-ink);--lg-muted:var(--school-stage-muted);
+    --lg-focus:#a6e4df;--lg-field:#182737;--lg-edge:#b6cce367;--lg-line:#7088a75e;
+    --lg-field-selected:#2e435a;--lg-sky:#162436;
+  }
+  .talas-liquid .tool-school .cutting-stage :is(h3,p,small) {color:var(--school-stage-ink)}
+  .talas-liquid .tool-school .cutting-stage :is(.cutting-caption,.cutting-motion-note) {color:var(--school-stage-muted)}
+  .talas-liquid .tool-school .cutting-stage .cutting-stage-labels {color:#c0cede}
+  .talas-liquid .tool-school .cutting-stage .cutting-speed select {color:var(--school-stage-ink);background:#233141}
+  /* Warning surfaces keep their amber meaning without borrowing night-mode button ink. */
+  .talas-liquid .workspace-frame .engineering-warning {
+    --lg-ink:#38290e;--lg-muted:#4b3710;--lg-focus:#513600;
+    --lg-field:#fff2d5;--lg-field-selected:#ffeaaf;--lg-edge:#85601d61;
+    --lg-line:#7653204c;--lg-flash:#fff;--lg-text-light:transparent;
+    color:#38290e;
+  }
+  .talas-liquid .workspace-frame .engineering-warning .button {opacity:1}
+  .talas-liquid .ci-side .ci-mode {
+    display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:40px;
+    padding:6px 12px;border:1px solid #dceeff6e;border-radius:999px;background:#142741a8;color:#fff;
+  }
+  .talas-liquid .ci-side .ci-mode[aria-checked=true]{background:#b9d8fc;color:#152d4e}
+  .talas-liquid .tool-school dialog .work-dialog-body :is(dt,dd,summary,a) {
+    color:var(--lg-ink);
+  }
+  .talas-liquid .tool-school dialog .work-dialog-body dt {font-weight:700}
+  .talas-liquid .tool-school dialog .work-dialog-body dd {color:var(--lg-muted);margin:3px 0 12px}
+}
+
+/* The record surfaces below had light-only literal colors from the original UI. */
+@media screen {
+  .record-filter-span {grid-column:1/-1;width:100%;margin:0}
+  :root[data-site-theme=dark] {
+    --record-dark-panel:#18263edb;
+    --record-dark-raised:#253751;
+    --record-dark-hover:#2c4260;
+    --record-dark-line:#829ac459;
+    --record-dark-text:#f1f5ff;
+    --record-dark-muted:#c3d1e6;
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.company-card,.user-card,.activity-row,.draft-card,.recycle-workspace > .panel,.order-card,.erp-package-card) {
+    background:var(--record-dark-panel);
+    color:var(--record-dark-text);
+    border-color:var(--record-dark-line);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(button.user-card,button.activity-row,button.erp-package-card):is(:hover,:focus-visible) {
+    background:var(--record-dark-hover);
+    color:var(--record-dark-text);
+    border-color:var(--lg-focus);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.company-card,.user-card,.activity-row,.draft-card,.recycle-workspace > .panel,.order-card,.erp-package-card) :is(h2,h3,h4,strong):not(.stage-pill *,.stage-chip *,.badge *,.activity-state *) {
+    color:var(--record-dark-text);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.company-card,.user-card,.activity-row,.draft-card,.recycle-workspace > .panel,.order-card,.erp-package-card) :is(p,dt,dd,small,.company-info svg,.company-tax,.company-card-top span:not(.company-avatar),.activity-row-main > span):not(.stage-pill *,.stage-chip *,.badge *,.activity-state *,.button *) {
+    color:var(--record-dark-muted);
+  }
+  :root[data-site-theme=dark] .talas-liquid .page-report-results > div,
+  :root[data-site-theme=dark] .talas-liquid :is(.activity-filters,.company-brand-editor,.easy-list-toolbar label > div,.quote-customer-snapshot,.record-filter-span) {
+    background:var(--record-dark-panel);
+    border-color:var(--record-dark-line);
+    color:var(--record-dark-text);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.activity-filters > label,.company-brand-editor p,.company-brand-editor small,.easy-list-toolbar > label,.list-result-count,.page-report-results small,.report-summary small,.page-report-results span) {
+    color:var(--record-dark-muted);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.company-brand-editor h3,.automation-workspace.easy-workspace > h2,.workspace-frame .simple-space > h2,.work-dialog .activity-detail dd) {
+    color:var(--record-dark-text);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.easy-list-toolbar label > div > svg,.activity-row > svg,.work-dialog .activity-detail dt) {
+    color:var(--record-dark-muted);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.easy-info,.notice-empty,.ci-empty,.crm-empty) {
+    background:var(--record-dark-panel);
+    border-color:var(--record-dark-line);
+    color:var(--record-dark-muted);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.easy-empty,.crm-empty) :is(h2,h3) {color:var(--record-dark-text)}
+  :root[data-site-theme=dark] .talas-liquid :is(.easy-empty,.crm-empty) p {color:var(--record-dark-muted)!important}
+  /* Working data tables follow the theme. CAD, thumbnails and document previews keep their own palettes. */
+  :root[data-site-theme=dark] .talas-liquid :is(.workspace-frame,.work-dialog) :is(.quotes-table,.selection-table,.crm-table,.scrap-table,.capacity-table) {
+    --ink:var(--record-dark-text);--muted:var(--record-dark-muted);
+    --lg-ink:var(--record-dark-text);--lg-muted:var(--record-dark-muted);--lg-focus:#badeff;
+    --lg-field:#121e34;--lg-edge:var(--record-dark-line);
+    color-scheme:dark;
+    background:var(--record-dark-panel);
+    color:var(--record-dark-text);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.workspace-frame,.work-dialog) :is(.quotes-table,.selection-table,.crm-table,.scrap-table,.capacity-table) :is(thead,tbody,tr,th,td) {
+    background-color:transparent;
+    border-color:var(--record-dark-line);
+    color:var(--record-dark-text);
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.workspace-frame,.work-dialog) :is(.quotes-table,.selection-table,.crm-table,.scrap-table,.capacity-table) :is(thead,tbody tr:hover) {background-color:var(--record-dark-raised)}
+  :root[data-site-theme=dark] .talas-liquid :is(.workspace-frame,.work-dialog) :is(.quotes-table,.selection-table,.crm-table,.scrap-table,.capacity-table) :is(small,td::before) {color:var(--record-dark-muted)}
+  :root[data-site-theme=dark] .talas-liquid .workspace-frame .quotes-table .quote-link {color:#badeff}
+  :root[data-site-theme=dark] .talas-liquid .engineering-warning {
+    background:#352916;color:#ffe8b1;border-color:#af8a49aa;
+    --lg-ink:#fff0c4;--lg-muted:#efdaaf;--lg-focus:#ffe6a3;
+    --lg-field:#514020;--lg-field-selected:#624e28;--lg-edge:#bf9a59bd;
+  }
+}
+@media screen {
+  .explicit-search {display:flex;align-items:center;min-width:0;gap:.5rem}
+  .explicit-search input {flex:1;min-width:0}
+  .explicit-search button {flex:none;white-space:nowrap}
+}
+
+/* Shared search, badges and section markers must use the same light/dark pair as their page. */
+@media screen {
+  .talas-liquid .crm-search .explicit-search {flex:1}
+  .talas-liquid .material-reference-notices {padding:clamp(16px,3vw,26px)}
+  .talas-liquid .material-reference-notices h2 {font-size:1.05rem}
+  .talas-liquid .material-reference-notices h3 {font-size:.95rem;margin:1em 0 .35em}
+  .talas-liquid .material-reference-notices p {color:var(--lg-muted);font-size:.875rem;line-height:1.6;margin:.3em 0}
+  .talas-liquid .material-reference-notices a {display:inline-flex;align-items:center;gap:.4em;color:var(--lg-focus);font-size:.875rem}
+  :root[data-site-theme=dark] .talas-liquid .crm-toolbar .crm-search {
+    background:#182842;border-color:#687f9c;color:#d3e1f7;padding:4px 6px 4px 11px;
+  }
+  :root[data-site-theme=dark] .talas-liquid .crm-toolbar .crm-search input {
+    min-width:0;color:#f1f5ff;background:transparent;border:1px solid transparent;
+  }
+  :root[data-site-theme=dark] .talas-liquid .crm-toolbar .crm-search input::placeholder {opacity:1;color:#bdcce3}
+  :root[data-site-theme=dark] .talas-liquid .crm-toolbar .crm-search:focus-within {border-color:var(--lg-focus)}
+  :root[data-site-theme=dark] .talas-liquid .workspace-frame .crm-search .button {
+    background:#30496e;color:#f1f5ff;border-color:#7289a8;text-shadow:none;opacity:1;
+  }
+  :root[data-site-theme=dark] .talas-liquid .workspace-frame .crm-search .button:hover {background:#42618b}
+  :root[data-site-theme=dark] .talas-liquid .crm-toolbar label {color:var(--record-dark-muted)}
+  :root[data-site-theme=dark] .talas-liquid :is(.badge.neutral,.section-emblem,.section-mode,.company-avatar) {
+    background:#2c4263;color:#e3efff;border-color:#7892ba7a;box-shadow:none;text-shadow:none;
+  }
+  :root[data-site-theme=dark] .talas-liquid .section-blueprint i:nth-child(3) {box-shadow:0 0 0 6px #819fc541}
+  :root[data-site-theme=dark] .talas-liquid :is(.material-summary,.material-library-card,.material-reference-notices,.engineering-dialog) {
+    background:#1b2941;color:#f1f5ff;border-color:#7892ba7a;
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.material-summary,.material-library-card,.material-reference-notices,.engineering-dialog) :is(h2,h3) {
+    color:#f1f5ff;text-shadow:none;
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.material-summary,.material-library-card,.engineering-dialog) :is(p,small,label,.engineering-condition,.material-rating-summary>div>span:first-child) {
+    color:#cbd9ee;text-shadow:none;
+  }
+  :root[data-site-theme=dark] .talas-liquid :is(.library-number,.material-library-factor span,.engineering-dialog .eyebrow,.material-library-notes summary,.material-library-notes a,.engineering-dialog summary,.engineering-dialog a) {color:#badeff;text-shadow:none}
+  :root[data-site-theme=dark] .talas-liquid .material-library-factor input {color:#e4f1ff!important;opacity:1;-webkit-text-fill-color:#e4f1ff}
+  :root[data-site-theme=dark] .talas-liquid .material-library-card .badge {font-size:.75rem;line-height:1.4}
+  :root[data-site-theme=dark] .talas-liquid :is(.material-summary p,.material-grade p,.material-library-factor label,.material-library-factor small,.material-library-notes p,.material-library-notes summary,.material-library-notes a,.material-rating-summary>div>span:first-child,.material-rating-summary>small) {font-size:.8125rem;line-height:1.55}
+  :root[data-site-theme=dark] .talas-liquid :is(.material-library-notes,.engineering-dialog>header,.engineering-tabs,.engineering-footer,.engineering-criterion,.engineering-physical table) {border-color:#7892ba7a}
+  :root[data-site-theme=dark] .talas-liquid :is(.engineering-intro,.engineering-footer,.engineering-tabs,.engineering-criterion) {background:#253650}
+  :root[data-site-theme=dark] .talas-liquid .engineering-tabs button {color:#cfddf0}
+  :root[data-site-theme=dark] .talas-liquid :is(.engineering-tabs button.selected,.engineering-intro>span) {background:#456385;color:#f1f5ff}
+  :root[data-site-theme=dark] .talas-liquid :is(.engineering-criterion>strong,.engineering-intro .engineering-scale-note,.engineering-stars .filled) {color:#ffd38a}
+  :root[data-site-theme=dark] .talas-liquid .engineering-stars {color:#b6c7e0}
+  :root[data-site-theme=dark] .talas-liquid .engineering-stars small {color:#cbd9ee!important}
+  :root[data-site-theme=dark] .talas-liquid .engineering-physical :is(th,td) {background:#22324b;color:#f1f5ff;border-color:#7892ba7a}
+}
+
+@media screen {
+  .talas-liquid .workspace-frame .reversal-workspace {
+    max-width:1184px;margin:20px auto;padding:clamp(16px,3vw,28px);
+    background:var(--lg-dense);color:var(--lg-ink);border:1px solid var(--lg-edge);border-radius:var(--lg-radius);
+  }
+  .talas-liquid .reversal-workspace h2 {font-size:1.35rem;margin:0 0 .85rem;color:var(--lg-ink)}
+  .talas-liquid .reversal-workspace h3 {font-size:1.02rem;margin:0;color:var(--lg-ink)}
+  .talas-liquid .reversal-workspace label {min-width:0;display:grid;gap:.45rem;color:var(--lg-muted);font-size:.875rem}
+  .talas-liquid .reversal-workspace form {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:14px;align-items:start}
+  .talas-liquid .reversal-workspace form h3,.talas-liquid .reversal-workspace form label:last-of-type {grid-column:1/-1}
+  .talas-liquid .reversal-workspace form button {justify-self:start}
+  .talas-liquid .reversal-workspace :is(select,input,textarea) {min-width:0;width:100%;padding:.55rem .7rem;min-height:2.65rem}
+  .talas-liquid .reversal-workspace textarea {min-height:5.5rem;resize:vertical}
+  .talas-liquid .reversal-workspace .reversal-history-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1.35rem 0 .65rem}
+  .talas-liquid .reversal-workspace article {background:var(--lg-field);border-color:var(--lg-line);color:var(--lg-ink)}
+  .talas-liquid .reversal-workspace p:not(.crm-error,[role=status]) {color:var(--lg-muted)}
+  :root[data-site-theme=dark] .talas-liquid .reversal-workspace .crm-error {color:#ffdfd7;background:#422920;border-color:#b88071}
+  :root[data-site-theme=dark] .talas-liquid .reversal-workspace [role=status] {color:#c6efb3}
+
+  /* CİRO: restrained ledger palette, with paired light and charcoal surfaces. */
+  .talas-liquid .ci-shell[data-section=finance] {
+    --ci-base:#eef1f5;
+    --ci-panel:#ffffff;--ci-raise:#f5f7fa;--ci-field:#ffffff;--ci-feature:#e8eef6;
+    --ci-selection-bg:#294d77;--ci-selection-ink:#fff;
+    --ci-line:#96a5b8;--ci-softline:#d3dbe5;--ci-ink:#172437;--ci-muted:#4d5e73;--ci-accent:#2e537e;
+    --ci-action:#dce7f4;--ci-hover:#d1e0f0;--ci-on-action:#1a385b;
+    --ci-primary-bg:#24466e;--ci-primary-hover:#1a3557;--ci-primary-ink:#fff;
+    --ci-late-fill:#f9e7e5;--ci-late:#8b352e;--ci-open-fill:#f5edda;--ci-open:#72511f;
+    --ci-done-fill:#e3eee8;--ci-done:#2a6048;--ci-shadow:0 3px 10px #172b4510;
+    --lg-ink:var(--ci-ink);--lg-muted:var(--ci-muted);--lg-focus:var(--ci-accent);
+    --lg-sky:var(--ci-base);--lg-dense:var(--ci-raise);--lg-field:var(--ci-field);
+    --lg-field-selected:var(--ci-feature);--lg-frost:var(--ci-hover);--lg-line:var(--ci-softline);
+    --lg-edge:var(--ci-line);--lg-action:var(--ci-action);--lg-action-hover:var(--ci-hover);
+    --lg-material:var(--ci-panel);--lg-shadow:var(--ci-shadow);--lg-hairlight:none;--lg-text-light:transparent;
+    --ink:var(--ci-ink);--muted:var(--ci-muted);--line:var(--ci-line);
+    background:var(--ci-base);color:var(--ci-ink);color-scheme:light;
+  }
+  :root[data-site-theme=dark] .talas-liquid .ci-shell[data-section=finance] {
+    --ci-base:#101722;
+    --ci-panel:#1b2533;--ci-raise:#263345;--ci-field:#182231;--ci-feature:#283b54;
+    --ci-selection-bg:#bdd5f2;--ci-selection-ink:#16263d;
+    --ci-line:#6e819a;--ci-softline:#415069;--ci-ink:#edf2f9;--ci-muted:#bdcadd;--ci-accent:#b4cef2;
+    --ci-action:#344c6c;--ci-hover:#3d5778;--ci-on-action:#f0f5fc;
+    --ci-primary-bg:#adc7ec;--ci-primary-hover:#c0d5f2;--ci-primary-ink:#152a45;
+    --ci-late-fill:#4b302e;--ci-late:#ffc9c2;--ci-open-fill:#473a27;--ci-open:#f4daa1;
+    --ci-done-fill:#263f36;--ci-done:#bce8d0;--ci-shadow:0 3px 12px #050a1366;
+    color-scheme:dark;
+  }
+  .talas-liquid .ci-shell[data-section=finance] .ci-content {background:none;color:var(--ci-ink);min-width:0}
+  .talas-liquid .ci-shell[data-section=finance]::selection,
+  .talas-liquid .ci-shell[data-section=finance] *::selection {
+    background-color:var(--ci-selection-bg);color:var(--ci-selection-ink);text-shadow:none;
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-panel,.work-dialog,.ci-heading) :is(h2,h3,h4,p,legend,summary) {
+    color:var(--ci-ink);text-shadow:none;
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-side,.ci-mast) {
+    background:var(--ci-raise);color:var(--ci-ink);border-color:var(--ci-line);box-shadow:var(--ci-shadow);
+  }
+  .talas-liquid .ci-shell[data-section=finance] .section-identity :is(.section-emblem,.section-mode) {
+    background:var(--ci-panel);color:var(--ci-accent);border-color:var(--ci-softline);box-shadow:none;
+  }
+  .talas-liquid .ci-shell[data-section=finance] .ci-brand-dot {color:var(--ci-accent)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-brand-symbol {
+    display:block;flex:0 0 auto;width:2.875rem;height:2.875rem;
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-mast h1,.ci-stats strong,.ci-row) {color:var(--ci-ink)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-context,.ci-mast p,.ci-mast small,.ci-side small,.ci-side>a,.record-filter-field) {color:var(--ci-muted)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-side nav button,.ci-side .ci-mode,.ci-mast-actions button,.ci-mast-actions a) {
+    color:var(--ci-ink);background:var(--ci-field);border:1px solid var(--ci-softline);
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-side nav button[aria-current=page],.ci-side .ci-mode[aria-checked=true]) {
+    background:var(--ci-action);color:var(--ci-on-action);box-shadow:inset 3px 0 var(--ci-accent);border-color:var(--ci-line);
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-panel,.record-filters,.page-report-tools,.ci-stats>section,.work-dialog,.crm-dialog) {
+    background:var(--ci-panel);color:var(--ci-ink);border-color:var(--ci-softline);box-shadow:var(--ci-shadow);
+  }
+  .talas-liquid .ci-shell[data-section=finance] .ci-stats>section:first-child {background:var(--ci-feature);color:var(--ci-ink)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-stats>section svg {color:var(--ci-accent)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-stats>section[data-finance-tone=late] svg {color:var(--ci-late)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-stats>section[data-finance-tone=done] svg {color:var(--ci-done)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-row,.ci-due,.ci-columns) {border-color:var(--ci-softline)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-columns,.ci-track,.ci-tools label,.ci-empty) {
+    background:var(--ci-raise);color:var(--ci-muted);border-color:var(--ci-softline);
+  }
+  .talas-liquid .ci-shell[data-section=finance] .ci-tools input::placeholder {color:var(--ci-muted);opacity:1}
+  .talas-liquid .ci-shell[data-section=finance] .ci-pill {
+    background:var(--ci-raise);color:var(--ci-ink);
+  }
+  .talas-liquid .ci-shell[data-section=finance] .ci-pill[data-state=Gecikmiş] {background:var(--ci-late-fill);color:var(--ci-late)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-pill[data-state=Açık] {background:var(--ci-open-fill);color:var(--ci-open)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-pill[data-state="Tahsil edildi"] {background:var(--ci-done-fill);color:var(--ci-done)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-error,.crm-error) {background:var(--ci-late-fill);color:var(--ci-late);border-color:var(--ci-softline)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-primary,.button.primary) {
+    background:var(--ci-primary-bg);color:var(--ci-primary-ink);border-color:transparent;box-shadow:none;
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-primary,.button,.ci-side nav button,.ci-side .ci-mode,.ci-mast-actions a,.ci-mast-actions button):not(:disabled):hover {
+    background:var(--ci-hover);
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-primary,.button.primary):not(:disabled):hover {
+    background:var(--ci-primary-hover);color:var(--ci-primary-ink);
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-side,.ci-mast,.ci-panel,.ci-stats>section) {border-radius:9px;text-shadow:none}
+  .talas-liquid .ci-shell[data-section=finance] .ci-stats>section {border-left:1px solid var(--ci-softline);border-top:2px solid var(--ci-accent)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-stats>section[data-finance-tone=late]{border-top-color:var(--ci-late)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-stats>section[data-finance-tone=done]{border-top-color:var(--ci-done)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-track i{background:var(--ci-accent)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-buckets>div:first-child i{background:var(--ci-late)}
+  .talas-liquid .ci-shell[data-section=finance] .ci-buckets>div:nth-child(2) i{background:var(--ci-open)}
+  .talas-liquid .ci-shell[data-section=finance] :is(button,a):focus-visible {outline-color:var(--ci-accent)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.work-dialog>header,.crm-modal,.finance-part-list,.finance-form,.finance-line,.invoice-head) {
+    background:var(--ci-raise);color:var(--ci-ink);border-color:var(--ci-softline);
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.finance-form label,.ci-form label) {color:var(--ci-ink)}
+}
+
+@media screen {
+  .talas-liquid .ci-shell[data-section=finance] {
+    width:100%;max-width:none;margin:0;gap:0;
+  }
+  .talas-liquid .ci-shell[data-section=finance] .ci-content {
+    width:100%;max-width:none;margin:0;padding:clamp(14px,1.5vw,24px);
+  }
+}
+@media screen and (min-width:761px) {
+  .talas-liquid .ci-shell[data-section=finance] {
+    grid-template-columns:clamp(158px,17vw,218px) minmax(0,1fr);align-items:start;column-gap:12px;
+  }
+  .talas-liquid .ci-shell[data-section=finance] .ci-side {min-width:0}
+  .talas-liquid .ci-shell[data-section=finance] .ci-content {padding-inline:0 clamp(12px,1.3vw,22px)}
+}
+@media screen and (min-width:960px) {
+  .talas-liquid .ci-shell[data-section=finance] .ci-analysis {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+
+/* TALAŞ 74: controls, copy and work surfaces follow one palette rather than
+ * keeping literal daylight colors in the more rarely opened ERP screens. */
+@media screen {
+  :root {
+    --work-surface:#f3f7ff;
+    --work-raised:#e4edfa;
+    --work-input:#fafcff;
+    --work-text:#10192a;
+    --work-secondary:#31435c;
+    --work-border:#8095b0;
+    --work-link:#13488c;
+    --work-danger-surface:#fbe6e8;
+    --work-danger-ink:#812635;
+    --work-warning-surface:#f8edd0;
+    --work-warning-ink:#65470e;
+    --work-good-surface:#e3f4eb;
+    --work-good-ink:#15513b;
+    --work-selection:#264d84;
+    --work-selection-ink:#fff;
+  }
+  :root[data-site-theme=dark] {
+    --work-surface:#18243a;
+    --work-raised:#25354f;
+    --work-input:#111d32;
+    --work-text:#f5f8ff;
+    --work-secondary:#d4e0f0;
+    --work-border:#8397b2;
+    --work-link:#c4e4ff;
+    --work-danger-surface:#4b2831;
+    --work-danger-ink:#ffdde3;
+    --work-warning-surface:#49371e;
+    --work-warning-ink:#ffebbd;
+    --work-good-surface:#233f37;
+    --work-good-ink:#d1f5df;
+    --work-selection:#bfdcff;
+    --work-selection-ink:#172b48;
+  }
+  .talas-liquid :is(.workspace-frame,.tlogin)::selection,
+  .talas-liquid :is(.workspace-frame,.tlogin) *::selection {
+    background:var(--work-selection);color:var(--work-selection-ink);text-shadow:none;
+  }
+
+  .talas-liquid .workspace-frame :is(.calculator-layout,.calculator-scope,.knowledge-article,.step-layout,
+    .crm-panel,.crm-dialog,.work-record-bar,.work-welcome,.engineering-body,.batch-part-accordion,.draft-editor-bar,
+    .machine-details,.preset,.unified-time-summary,.work-route-step,.line-process,.private-card,
+    .catalog-details,.route-reason,.route-step-details,.route-option,.volume-cards,.time-stats,.floor-operation,
+    .quote-flow-nav,.mobile-result-bar,.saved-part-list>button,.permission-grid>label,.privacy-note,
+    .package-production-line,.stock-shapes button,.erp-tabs button,.accordion-part-costs>section,
+    .quote-wizard-nav button,.factory-status-strip>div,.factory-status-strip>button,.terminal-strip section,
+    .step-tree,.inspection-history button,.page-report-results>div,.record-filters,.aog-recent .compact-offer,
+    .simple-space .simple-panel,.simple-space .simple-lane,.simple-card[draggable=true],.atelier-metric,.recent-work,.atelier-flow) {
+    --ink:var(--work-text);--muted:var(--work-secondary);--line:var(--work-border);
+    --lg-ink:var(--work-text);--lg-muted:var(--work-secondary);--lg-focus:var(--work-link);
+    --lg-edge:var(--work-border);--lg-field:var(--work-input);--lg-field-selected:var(--work-raised);
+    background:var(--work-surface);color:var(--work-text);border-color:var(--work-border);
+  }
+  .talas-liquid .workspace-frame :is(.calculator-layout,.calculator-scope,.knowledge-article,.step-layout,
+    .crm-panel,.crm-dialog,.work-record-bar,.work-welcome,.engineering-body,.batch-part-accordion,.draft-editor-bar,
+    .machine-details,.work-route-step,.line-process,.private-card,.catalog-details,.route-reason,.route-step-details,
+    .route-option,.volume-cards,.time-stats,.floor-operation,.mobile-result-bar,.saved-part-list>button,
+    .permission-grid>label,.privacy-note,.package-production-line,.accordion-part-costs>section,
+    .quote-wizard-nav,.factory-status-strip,.terminal-strip,.step-tree,.page-report-results,
+    .simple-space .simple-panel,.simple-space .simple-lane,.simple-card[draggable=true],.atelier-metric,.recent-work,.atelier-flow)
+    :is(h1,h2,h3,h4,p,label,legend,dt,dd,summary,small,strong,th,td):not(.result-card *,.park-stats *,.cad-viewport *,.cutting-stage *,.step-viewer *,.stage-pill,.stage-pill *,
+      .stage-chip,.stage-chip *,.badge,.badge *,.terminal-strip small,.engineering-warning *,.finance-part-list *) {
+    color:var(--work-text);text-shadow:none;
+  }
+  .talas-liquid .workspace-frame :is(.erp-tabs button[aria-selected=true],.preset.selected,.route-option.chosen,
+    .quote-wizard-nav button[aria-current=step],.step-tree button[aria-pressed=true],.factory-status-strip>button:hover,
+    .inspection-history button:hover) {
+    background:var(--work-raised);color:var(--work-text);border-color:var(--work-link);
+  }
+  .talas-liquid .workspace-frame :is(.version-label,.section-number,.unit-toggle,.unit-toggle button.selected,
+    .input-wrap,.machine-details .input-wrap,.currency-toggle,.basis-toggle,.price-sources>.basis-toggle button.selected,
+    .draft-card-details span,.route-chips>span,.guide-quick-steps li>span,.compact-offer-button,
+    .input-append,.select-wrap,.crm-search,.work-guide nav,.notice-item) {
+    background:var(--work-raised);color:var(--work-text);border-color:var(--work-border);
+  }
+  .talas-liquid .workspace-frame :is(.input-wrap > span,.work-record-bar>div:first-child>span,.factory-status-strip span,
+    .work-model-foot,.mobile-result-bar strong>span,.material-stock-figure figcaption,.aog-recent .compact-offer-main small) {
+    color:var(--work-secondary);
+  }
+  .talas-liquid :is(.tour-dialog,.tour-target span,.toast) {
+    background:var(--work-surface);color:var(--work-text);border-color:var(--work-border);
+  }
+  .talas-liquid :is(.tour-dialog,.toast) :is(h2,h3,p,small) {color:var(--work-text)}
+  .talas-liquid :is(.workspace-frame,.work-dialog,.crm-modal)
+    :is(.report-table tr,.quality-table,.inventory-table,.batch-table tbody tr,.crm-table th,.report-table th,
+    .finance-form,.finance-part-list,.email-preview,.inspection-history) {
+    --ink:var(--work-text);--muted:var(--work-secondary);
+    --lg-ink:var(--work-text);--lg-muted:var(--work-secondary);--lg-focus:var(--work-link);
+    --lg-field:var(--work-input);--lg-edge:var(--work-border);
+    color-scheme:inherit;background:var(--work-surface);color:var(--work-text);border-color:var(--work-border);
+  }
+  .talas-liquid :is(.workspace-frame,.work-dialog,.crm-modal)
+    :is(.report-table,.quality-table,.inventory-table,.batch-table,.crm-table,.finance-form,.finance-part-list,.email-preview)
+    :is(th,td,label,p,legend,strong,small,td::before):not(.badge,.badge *,.stage-pill,.stage-pill *,.stage-chip,.stage-chip *) {
+    color:inherit;text-shadow:none;
+  }
+  .talas-liquid :is(.workspace-frame,.work-dialog,.crm-modal) :is(.quality-table,.inventory-table,.report-table,.batch-table)
+    :is(th,tbody tr:hover) {background:var(--work-raised);color:var(--work-text);border-color:var(--work-border)}
+  .talas-liquid :is(.workspace-frame,.work-dialog,.crm-modal,.tlogin)
+    :is(.crm-error,.upload-error,.login-error,.toast.toast-error,.cancelled-quote-note,.activity-state.failed,.notice-count.overdue),
+  .talas-liquid .workspace-frame .has-error .input-wrap {
+    background:var(--work-danger-surface);color:var(--work-danger-ink);border-color:var(--work-danger-ink);
+  }
+  .talas-liquid :is(.workspace-frame,.work-dialog,.crm-modal)
+    :is(.stage-change-warning,.part-readiness:not(.ready),.rework-entry,.guide-hint,.scope-badge.warning,.save-pill.pending,.activity-state.pending) {
+    background:var(--work-warning-surface);color:var(--work-warning-ink)!important;border-color:var(--work-warning-ink);
+  }
+  .talas-liquid .workspace-frame :is(.stage-change-warning,.part-readiness:not(.ready),.rework-entry,.guide-hint)
+    :is(strong,span,small) {color:var(--work-warning-ink)}
+  .talas-liquid .workspace-frame .part-readiness.ready {
+    background:var(--work-good-surface);color:var(--work-good-ink);border-color:var(--work-good-ink);
+  }
+  .talas-liquid .workspace-frame .dash-shortcut {
+    background:var(--work-surface)!important;color:var(--work-text);border-color:var(--work-border);
+  }
+  .talas-liquid .workspace-frame .dash-shortcut :is(h2,small,p) {color:var(--work-text)}
+  .talas-liquid .workspace-frame :is(.drawing-drop,.batch-drop,.upload-symbol,.thumbnail-create,.thumbnail-image-button) {
+    background:var(--work-raised);color:var(--work-link);border-color:var(--work-border);
+  }
+
+  :root:not([data-site-theme=dark]) .talas-liquid .atelier-banner {
+    background:radial-gradient(ellipse at 85% 50%,#b5d6f9,transparent 56%),linear-gradient(115deg,#f4f8ff,#dceafc);
+    color:var(--work-text);border-color:var(--work-border);
+  }
+  :root:not([data-site-theme=dark]) .talas-liquid .atelier-banner :is(.atelier-date,.atelier-intro h1,.atelier-intro p) {color:var(--work-text);text-shadow:none}
+  :root:not([data-site-theme=dark]) .talas-liquid .atelier-banner .atelier-actions .button {
+    background:var(--work-input);color:var(--work-link);border-color:var(--work-border);
+  }
+  :root:not([data-site-theme=dark]) .talas-liquid .production-floor .page-heading {
+    background:var(--work-raised);color:var(--work-text);
+  }
+  :root:not([data-site-theme=dark]) .talas-liquid .production-floor .page-heading :is(h1,p) {color:var(--work-text)}
+  :root:not([data-site-theme=dark]) .talas-liquid .tlogin .app-login {
+    color-scheme:light;--lg-ink:var(--work-text);--lg-muted:var(--work-secondary);
+    --lg-focus:var(--work-link);--lg-edge:var(--work-border);
+    --lg-field:var(--work-input);--lg-field-selected:var(--work-raised);
+    background:var(--work-surface);color:var(--work-text);
+  }
+  :root:not([data-site-theme=dark]) .talas-liquid .tlogin .app-login :is(h1,p,label,small,.eyebrow) {text-shadow:none}
+  .talas-liquid .tlogin .app-login > small {color:var(--lg-muted)}
+
+  /* Finance components keep CİRO’s independent green theme even when opened
+   * inside a dialog and when the base component assumes white paper. */
+  .talas-liquid .ci-shell[data-section=finance] :is(.finance-part-list,.ci-search,.ci-entry,.ci-due,.ci-detail,
+    .ci-account-list,.finance-form,.ci-columns,.ci-content .page-report-results>div) {
+    --ink:var(--ci-ink);--muted:var(--ci-muted);--lg-ink:var(--ci-ink);
+    --lg-muted:var(--ci-muted);--lg-field:var(--ci-field);
+    --lg-focus:var(--ci-accent);--lg-edge:var(--ci-line);
+    color-scheme:inherit;background:var(--ci-raise);color:var(--ci-ink);border-color:var(--ci-softline);
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.finance-part-list,.finance-form,.ci-detail,.ci-entry,.ci-due,.ci-content .page-report-results)
+    :is(h2,h3,h4,p,strong,label,dt,dd,small,summary) {
+    color:var(--ci-ink);text-shadow:none;
+  }
+  .talas-liquid .ci-shell[data-section=finance] .section-identity .section-labels > :is(span,small) {color:var(--ci-muted)}
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-content table,.work-dialog table) :is(th,td,tr) {
+    background-color:var(--ci-panel);color:var(--ci-ink);border-color:var(--ci-softline);
+  }
+  .talas-liquid .ci-shell[data-section=finance] :is(.ci-content table,.work-dialog table) th {background-color:var(--ci-raise)}
+}

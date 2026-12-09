@@ -1,0 +1,18 @@
+.tool-guide{display:grid;gap:.8rem;margin:1rem 0 1.25rem;padding:clamp(.85rem,2vw,1.35rem);min-width:0}
+.tool-guide :is(h2,h3,p,dl,dd){margin:0}
+.tool-guide-head,.tool-guide-fields,.tool-iso-form{display:flex;gap:.75rem;align-items:end;flex-wrap:wrap}
+.tool-guide-head{justify-content:space-between}
+.tool-guide-fields,.tool-guide-fields label,.tool-iso-form label{min-width:0}
+.tool-guide-fields label,.tool-iso-form label{display:grid;gap:.35rem;max-width:100%}
+.tool-guide-fields select,.tool-iso-form input{width:100%;max-width:100%;min-width:0}
+.tool-guide-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:.75rem}
+.tool-guide-card,.tool-iso-positions>div{display:grid;gap:.55rem;padding:.75rem .85rem;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:.65rem}
+.tool-guide-stars{display:grid;gap:.35rem}
+.tool-guide-stars>div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.86rem}
+.tool-iso-details{border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);padding-top:.7rem}
+.tool-iso-details summary{cursor:pointer;font-weight:700}
+.tool-iso-details form,.tool-iso-details p,.tool-iso-positions{margin:.75rem 0}
+.tool-iso-positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:.55rem}
+.tool-iso-positions code{font-weight:800;overflow-wrap:anywhere}
+.tool-school-search{display:flex;align-items:end;gap:.45rem;flex-wrap:wrap}
+.tool-school-search label{display:grid;gap:.35rem;flex:1 1 180px}

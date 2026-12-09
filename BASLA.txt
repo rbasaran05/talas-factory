@@ -1,0 +1,34 @@
+TALAŞ v7.4.1.1 | Windows yerel kurulum
+
+1. ZIP'e sağ tıkla, "Tümünü ayıkla" de. OneDrive yerine kısa, yerel bir
+   klasör kullan. ZIP'in içinden başlatma.
+2. Node.js 24 LTS kurulu değilse Komut İstemi'nde şu komutu çalıştır:
+      winget install --id OpenJS.NodeJS.LTS -e --source winget
+   WinGet yoksa Node.js'in resmi sitesinden Windows yükleyicisini indirebilirsin:
+      https://nodejs.org/
+3. TALAS-Baslat.cmd dosyasına çift tıkla. İlk çalıştırma, bağımlılıkları
+   indirmek için internet ister. Kurulumdan sonra internet olmadan açılır.
+4. "TALAŞ hazır" yazınca Edge veya Chrome'da şu adresi aç:
+      http://localhost:3000
+   Adresi aynen kullan. Yeni kurulumda kullanıcı adı admin, geçici parola
+   başlatma penceresinde bir kez görünür. İlk girişte yeni parolanı belirle.
+   Parolanı paylaşma. ChatGPT hesabıyla giriş gerekmez.
+
+Başlatma penceresi açıkken uygulama çalışır. Kapatmak için Ctrl+C kullan.
+Tek bilgisayar modunda Caddy, sertifika veya sabit IP gerekmez.
+
+VERİLER
+Yeni kurulum boş başlar. Bu ZIP'te canlı sitenin kayıtları, ekleri, hesapları
+ve erişim bilgileri yoktur. Yerel kayıtlar canlı siteyle eşitlenmez.
+Daha önce bu bilgisayarda TALAŞ kullandıysan, önce eski sunucuyu kapat ve
+%LOCALAPPDATA%\TalasYerel klasörünü bütünüyle yedekle. Yeni paket var olan
+yerel klasörü ve yerel hesabını kullanır. Uygulama dosyalarını ayrı bir
+klasöre ayıkla; veri klasörünü elle silme veya değiştirme.
+
+İSTEĞE BAĞLI: ÖNCEDEN KURULMUŞ YEREL AĞ MODU
+Eski 192.168.1.104 üzerinden kullanıyorsan ve Caddy kuruluysa, normal
+başlatıcı yerine TALAS-Agda-Baslat.cmd çalıştır. İki başlatıcıyı aynı anda
+çalıştırma. Ağ adresi https://192.168.1.104; yalnız güvenilen özel ağda kullan.
+Başka cihazlar için gerekirse DIGER-CIHAZLARA-IZIN.cmd dosyasını yönetici
+olarak aç. Yalnız kendi kurduğun sunucuya ait yerel sertifikaya güven.
+Ağ modunda sertifika uyarısını atlayıp parola yazma; modemden port açma.

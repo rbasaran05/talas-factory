@@ -1,0 +1,3 @@
+import {context,json,failure} from '../../../../lib/crm-server';import {NotificationStore,NOTICE_KINDS,type NoticeKind} from '../../../../lib/notification-store';import {RecordError} from '../../../../lib/crm-store';
+export const dynamic='force-dynamic';
+export async function GET(request:Request){try{const {db,access}=await context(request),store=new NotificationStore(db,access),url=new URL(request.url),kind=url.searchParams.get('kind');if(kind){if(!NOTICE_KINDS.includes(kind as NoticeKind))throw new RecordError(400,'Bildirim türü geçersiz.');return json(await store.page(kind as NoticeKind,url.searchParams.get('cursor')??undefined));}return json(await store.all());}catch(e){return failure(e);}}

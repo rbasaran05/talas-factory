@@ -1,0 +1,3 @@
+import {context,json,failure} from '../../../../lib/crm-server';import {SalesStore} from '../../../../lib/sales-store';
+export const dynamic='force-dynamic';
+export async function GET(request:Request){try{const {db,access}=await context(request,false,'quotes'),store=new SalesStore(db,access),url=new URL(request.url);return json(url.searchParams.get('kind')==='summary'?await store.summary():await store.orders({q:url.searchParams.get('q')??'',filter:url.searchParams.get('filter')??'active',cursor:url.searchParams.get('cursor')??undefined,criteria:{from:url.searchParams.get('from')??'',to:url.searchParams.get('to')??'',part:url.searchParams.get('part')??'',customer:url.searchParams.get('customer')??''}}));}catch(e){return failure(e);}}

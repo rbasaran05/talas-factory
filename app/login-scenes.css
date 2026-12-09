@@ -1,0 +1,32 @@
+/* TALAŞ login videos: an angled theme wipe with a shared theme preference. */
+.tlogin-scene{--ink:#172a3a;--muted:#32485a;--glass:#f5fafff2;--edge:#55728766;--button:#123c59;--button-ink:#fff;background:#a9cae0;color:var(--ink);color-scheme:light}
+.tlogin-scene[data-scene=night]{--ink:#f2f6ff;--muted:#bfccdf;--glass:#101b2aee;--edge:#91adce65;--button:#d9e9ff;--button-ink:#102139;background:#0c182b;color-scheme:dark}
+.tlogin-scenes,.tlogin-scene-layer{position:absolute;inset:0;width:100%;height:100%}
+.tlogin-scenes{z-index:-1;overflow:hidden;pointer-events:none;background:#88abca}
+.tlogin-scene-layer{background-size:cover;background-position:center;overflow:hidden}
+.tlogin-scene-layer video{display:block;width:100%;height:100%;object-fit:cover;object-position:inherit}
+.tlogin-scene-day{background-image:url('/media/login/day-pixabay-hd.webp')}
+.tlogin-scene-night{background-color:#0c182b;background-image:url('/media/login/night-pixabay-hd.webp');clip-path:polygon(110% 0,100% 0,100% 100%,128% 100%);transition:clip-path 700ms cubic-bezier(.22,.75,.24,1)}
+.tlogin-scene[data-scene=night] .tlogin-scene-night{clip-path:polygon(-20% 0,100% 0,100% 100%,0 100%)}
+.tlogin-scenes::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0816277d,transparent 35%,transparent 62%,#0714249c);pointer-events:none}
+.tlogin-scene .tlogin-wordmark strong,.tlogin-scene .tlogin-origin,.tlogin-scene .tlogin-product{color:#fff;text-shadow:0 1px 8px #071525}
+.tlogin-version{display:inline-block;border:1px solid #dbeaff95;border-radius:999px;padding:3px 8px;background:#11253bb8;font-variant-numeric:tabular-nums;font-weight:720}
+.tlogin-motion-control{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #b3c8df90;color:#f0f7ff;background:#132741e8;cursor:pointer}
+.tlogin-motion-control:focus-visible{outline:2px solid white;outline-offset:3px}
+.tlogin-theme-slider{display:grid;position:relative;isolation:isolate;grid-template-columns:1fr 1fr;align-items:center;gap:0;white-space:nowrap;background:#132741e8;color:#e8f2ff;border:1px solid #b3c8df90;border-radius:999px;padding:3px;min-height:44px;cursor:pointer}
+.tlogin-theme-slider:focus-visible{outline:2px solid white;outline-offset:3px}
+.tlogin-slider-thumb{position:absolute;top:3px;left:3px;bottom:3px;width:calc(50% - 3px);border-radius:999px;background:#d8eaff;z-index:-1;transition:transform 540ms cubic-bezier(.22,.75,.24,1)}
+.tlogin-scene[data-scene=night] .tlogin-slider-thumb{transform:translateX(100%)}
+.tlogin-slider-option{display:flex;justify-content:center;align-items:center;gap:6px;padding:6px 10px;font-size:.8rem;font-weight:700}
+.tlogin-scene[data-scene=day] .tlogin-slider-option:nth-child(2),.tlogin-scene[data-scene=night] .tlogin-slider-option:nth-child(3){color:#142c45}
+.tlogin-scene .app-login{background:var(--glass);border-color:var(--edge);color:var(--ink);backdrop-filter:blur(11px)}
+.tlogin-scene .app-login h1,.tlogin-scene .app-login label,.tlogin-scene .app-login .text-button{color:var(--ink)}
+.tlogin-scene .app-login p,.tlogin-scene .app-login small{color:var(--muted)}
+.tlogin-scene .app-login input{background:var(--glass);color:var(--ink);border-color:var(--edge)}
+.tlogin-scene .app-login .button.primary,.tlogin-scene .app-login .button.primary:hover:not(:disabled){background:var(--button);color:var(--button-ink);border-color:transparent}
+.tlogin-scene .app-login .login-error{color:#fff1f3}
+.talas-entry-wipe{position:fixed;inset:0;pointer-events:none;z-index:1000;background:linear-gradient(115deg,#11273f,#2d6690 70%,#84add4);animation:talas-entry-wipe 680ms cubic-bezier(.65,.04,.22,1) forwards}
+@keyframes talas-entry-wipe{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(100% 0,100% 0,100% 100%,112% 100%)}}
+.talas-home-version{display:inline-flex;width:max-content;margin-bottom:.75rem;font-size:.8rem;padding:.22rem .65rem;border-radius:999px;border:1px solid currentColor;font-weight:700}
+@media(max-width:460px){.tlogin-scene-day{background-position:62% center}.tlogin-scene-night{background-position:76% center}.tlogin-scene .tlogin-product{display:none}.tlogin-scene .tlogin-wordmark strong{font-size:1.18rem}.tlogin-slider-option{padding-inline:7px}.tlogin-slider-option span{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.tlogin-scene-layer video,.tlogin-motion-control,.talas-entry-wipe{display:none}.tlogin-scene-night,.tlogin-slider-thumb{transition:none}}

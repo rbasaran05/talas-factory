@@ -1,0 +1,367 @@
+/* Translucent materials for TALAŞ and CİRO. Print and generated documents retain their own styles. */
+@media screen {
+  :root {
+    color-scheme: light;
+    --lg-sky: #cfdbfa;
+    --lg-aurora: radial-gradient(ellipse at 5% 8%, #aeccfc 0%, transparent 48%),
+      radial-gradient(ellipse at 94% 10%, #eac6f8 0%, transparent 49%),
+      radial-gradient(ellipse at 25% 93%, #a6e5e6 0%, transparent 55%),
+      linear-gradient(135deg, #e9efff 4%, #c6d3f6 55%, #f7d7ec 105%);
+    --lg-ink: #192947;
+    --lg-muted: #405372;
+    --lg-line: #45629139;
+    --lg-edge: rgba(255,255,255,.66);
+    --lg-flash: rgba(255,255,255,.77);
+    --lg-frost: #ffffff30;
+    --lg-clear: rgba(255,255,255,0.15);
+    --lg-dense: #f0f5ffd9;
+    --lg-field: #ffffff49;
+    --lg-field-selected: #fff9;
+    --lg-action: #28549f;
+    --lg-action-hover: #1c4488;
+    --lg-focus: #1b4aa4;
+    --lg-shadow-color: #23366e26;
+    --lg-text-light: #ffffff47;
+    --lg-radius: 24px;
+    --lg-pill: 999px;
+    --lg-blur: blur(20px) saturate(180%);
+    --lg-ease: cubic-bezier(.34,1.56,.64,1);
+    --lg-shadow: 0 14px 38px var(--lg-shadow-color), inset 0 1px 0 var(--lg-flash), inset 0 -1px 0 #ffffff1a;
+    --lg-hairlight: inset 0 1px 0 var(--lg-flash), inset 0 0 0 1px var(--lg-line);
+    --lg-material: linear-gradient(148deg,var(--lg-frost),transparent 65%), var(--lg-clear);
+  }
+
+  :root[data-site-theme=dark] {
+      color-scheme: dark;
+      --lg-sky: #121b37;
+      --lg-aurora: radial-gradient(ellipse at 6% 4%, #294f82, transparent 50%),
+        radial-gradient(ellipse at 93% 14%, #533b74, transparent 53%),
+        radial-gradient(ellipse at 18% 94%, #194a57, transparent 53%),
+        linear-gradient(145deg,#10192e,#222743 58%,#301d3b);
+      --lg-ink: #f1f5ff;
+      --lg-muted: #cfdaef;
+      --lg-line: #bdd4fa45;
+      --lg-edge: #ffffff40;
+      --lg-flash: #ffffff45;
+      --lg-frost: #e5edff20;
+      --lg-clear: rgba(255,255,255,0.10);
+      --lg-dense: #18243de8;
+      --lg-field: #0e183266;
+      --lg-field-selected: #0c193a9e;
+      --lg-action: #365fa9;
+      --lg-action-hover: #4572bb;
+      --lg-focus: #badeff;
+      --lg-shadow-color: #050a1a6b;
+      --lg-text-light: #0910246b;
+  }
+
+  body.talas-liquid {
+    --ink: var(--lg-ink);
+    --muted: var(--lg-muted);
+    --line: var(--lg-line);
+    --bg: var(--lg-sky);
+    min-height: 100vh;
+    background: var(--lg-aurora), var(--lg-sky);
+    /* Static layered gradients: no animated filter/repaints behind long tables. */
+    background-attachment: fixed;
+    color: var(--lg-ink);
+  }
+
+  .talas-liquid :is(.workspace-frame > .main-content,.ci-shell) {
+    background: transparent;
+    color: var(--lg-ink);
+  }
+  .talas-liquid .workspace-frame .main-content::before { display: none; }
+
+  /* Data and nested cards use tinted glass, not another compositor blur. */
+  .talas-liquid :is(.glass,.panel,.atelier-glass,.aog-panel,.atelier-glass-kpi,
+    .notice-count,.notice-section,.easy-card,.knowledge-card,.source-card,.material-library-card,
+    .company-card,.draft-card,.invoice-card,.order-card,.erp-job-card,.erp-package-card,
+    .floor-card,.work-card,.work-task-card,.user-card,.process-card,.simple-card,.queue-card,
+    .mq-line,.mq-party,.mq-summary,.batch-upload-panel,.quote-kpis > span,.quote-workflow,
+    .breakdown-panel,.raw-stock-panel,.route-panel,.drawing-panel,.model-panel,.work-model-panel,
+    .page-report-tools,.record-filters,.ci-panel,.ci-stats > section) {
+    background: var(--lg-material);
+    border: 1px solid var(--lg-edge);
+    border-radius: var(--lg-radius);
+    box-shadow: var(--lg-shadow);
+    color: var(--lg-ink);
+  }
+  .talas-liquid :is(.panel,.atelier-glass,.aog-panel,.ci-panel) :is(.panel,.simple-card,.queue-card,.record-filters,.page-report-tools,.glass) {
+    box-shadow: var(--lg-hairlight);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .talas-liquid .atelier-glass {
+    --aog-ink: var(--lg-ink);
+    --aog-muted: var(--lg-muted);
+    --aog-line: var(--lg-line);
+    --aog-blue: var(--lg-focus);
+  }
+  .talas-liquid .workspace-frame :is(.section-identity,.aog-quick > *) {
+    background: var(--lg-material);border:1px solid var(--lg-edge);
+    border-radius:var(--lg-radius);box-shadow:var(--lg-shadow);color:var(--lg-ink);
+  }
+  .talas-liquid .workspace-frame .section-identity {border-inline-start:4px solid var(--kin-line)}
+  .talas-liquid .section-identity .section-labels {color:var(--lg-ink)}
+  .talas-liquid .section-identity .section-labels small {color:var(--lg-muted)}
+  .talas-liquid .section-identity .section-labels > span {color:var(--lg-focus)}
+  .talas-liquid .workspace-frame .atelier-glass :is(.aog-chart button,.aog-reset) {border-radius:var(--lg-pill)}
+  .talas-liquid .workspace-frame .aog-chart button:is(:hover,[aria-pressed=true]) {background:var(--lg-field-selected);border-color:var(--lg-edge)}
+  .talas-liquid .workspace-frame .aog-track {background:var(--lg-field)}
+  .talas-liquid .workspace-frame .aog-kpi-top > svg {color:var(--lg-focus)}
+  .talas-liquid .workspace-frame .aog-recent .compact-offer {background:var(--lg-material)}
+  .talas-liquid .workspace-frame .dash-shortcut {
+    background: var(--lg-material); border-color: var(--lg-edge); border-radius: var(--lg-radius);
+  }
+
+  /* Real optical blur only on floating surfaces, not each row/control. */
+  .talas-liquid :is(.glass,.workspace-frame .topbar,.workspace-frame .sidebar.glass-rail,.ci-side,
+      .tlogin .app-login,dialog[open],.crm-modal,.process-modal,.glass-account-actions) {
+    /* Keep the standard property last for CSS bundlers that merge aliases. */
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+  }
+  /* Older WebKit, kept distinct so the shipping CSS cannot discard this fallback. */
+  @supports not (backdrop-filter: blur(1px)) {
+    @media not all and (prefers-reduced-transparency:reduce) {
+      .talas-liquid :is(.workspace-frame .topbar,.tlogin .app-login,dialog[open],.crm-modal,.process-modal) {
+        -webkit-backdrop-filter: var(--lg-blur);
+      }
+    }
+  }
+  .talas-liquid .workspace-frame .topbar {
+    top: max(8px,env(safe-area-inset-top));
+    margin: 8px clamp(8px,2vw,30px) 0;
+    border: 1px solid var(--lg-edge);
+    border-radius: var(--lg-pill);
+    background: linear-gradient(124deg,var(--lg-frost),transparent),var(--lg-dense);
+    box-shadow: var(--lg-shadow);
+  }
+  .talas-liquid .workspace-frame .topbar :is(.workspace-breadcrumb,.crumb-current,.topbar-company) {
+    color: var(--lg-ink);
+  }
+  .talas-liquid .workspace-frame .sidebar.glass-rail {
+    --glass-bg: #111e36ee;
+    --glass-glow: #7faaff3b;
+    --glass-rule: #e7efff48;
+    box-shadow: var(--lg-shadow);
+  }
+  :root:not([data-site-theme=dark]) .talas-liquid .workspace-frame .sidebar.glass-rail {
+    --glass-bg: #f0f5ffee;
+    --glass-glow: #aad1ff9c;
+    --glass-rule: #ffffff96;
+  }
+  .talas-liquid .glass-account-actions { border-radius: 18px; }
+  .talas-liquid :is(.atelier-banner,.ci-mast) {
+    background: radial-gradient(ellipse at 93% 1%,#8d9ce870,transparent 56%),linear-gradient(120deg,#23396ae8,#265675d9);
+    border: 1px solid #ffffff7a;
+    border-radius: var(--lg-radius);
+    box-shadow: var(--lg-shadow);
+  }
+  .talas-liquid .ci-side {
+    margin: 12px 0 12px 12px;
+    top: 12px;
+    height: calc(100dvh - 24px);
+    background: linear-gradient(150deg,#395981b8,#17444dd9);
+    border: 1px solid #ffffff5c;
+    border-radius: var(--lg-radius);
+    box-shadow: var(--lg-shadow);
+  }
+  .talas-liquid .ci-shell .ci-stats section:first-child {
+    background: linear-gradient(135deg,#226672d9,#264c78e3);
+    color: #fff;
+  }
+  .talas-liquid .ci-content :is(small,.ci-columns):not(.ci-mast small,.ci-stats section:first-child small) {
+    color: var(--lg-muted);
+  }
+  .talas-liquid .ci-shell :is(.ci-track,.ci-columns,.ci-tools label) {
+    background: var(--lg-field); border-color: var(--lg-edge); border-radius: 14px;
+  }
+  .talas-liquid .ci-shell :is(.ci-row:not(.ci-columns),.ci-due):hover { background: var(--lg-frost); }
+
+  .talas-liquid :is(.workspace-frame,.ci-shell) :is(h1,h2,h3,h4,legend,.section-head label):not(.atelier-banner *,.ci-mast *,.result-card *,.park-stats *,.stage-chip *,.stage-pill *,.badge *,[data-state] *),
+  .talas-liquid :is(.workspace-frame,.ci-shell) :is(.muted-note,.notice-empty,.aog-empty,small):not(.sidebar *,.atelier-banner *,.ci-mast *,.result-card *,.park-stats *,.stage-chip *,.stage-pill *,.badge *,[data-state] *,.ci-stats section:first-child *) {
+    text-shadow: 0 1px 1px var(--lg-text-light);
+  }
+
+  /* Palette for frequently scanned text while retaining literal colors on semantic chips. */
+  .talas-liquid :is(.workspace-frame .main-content,.ci-content,dialog,.crm-modal) :is(.muted-note,.notice-empty,.crm-empty,.section-head > div > p,.aog-empty,.record-filter-field,.aog-heading p,.page-heading p,.ci-empty,.notice-item small,.compact-offer-main small,.dashboard-stamp) {
+    color: var(--lg-muted);
+  }
+  .talas-liquid :is(.workspace-frame .main-content,.ci-content,dialog,.crm-modal) :is(.page-heading,.section-head,.aog-heading,.queue-header,.notice-section > header,.quote-workflow-heading) :is(h1,h2,h3) {
+    color: var(--lg-ink);
+  }
+  .talas-liquid :is(.workspace-frame .main-content,.ci-content,dialog,.crm-modal) :is(.eyebrow,.quote-link,.text-button,.aog-reset):not(.atelier-banner *,.ci-mast *,.result-card *) {color:var(--lg-focus)}
+  .talas-liquid :is(dialog,.crm-modal,.process-modal) {
+    color: var(--lg-ink);
+    background: var(--lg-dense);
+    border: 1px solid var(--lg-edge);
+    border-radius: var(--lg-radius);
+    box-shadow: 0 28px 100px #07142c73,inset 0 1px 0 var(--lg-flash);
+  }
+  .talas-liquid dialog[open]::backdrop,.talas-liquid .crm-modal-backdrop {background:#0b163666;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .talas-liquid :is(.work-dialog,dialog,.crm-modal,.process-modal) :is(h2,h3):not(.result-card *,.stage-pill *) {
+    color:var(--lg-ink);
+    text-shadow:0 1px 1px var(--lg-text-light);
+  }
+  .talas-liquid .work-dialog > header { color: var(--lg-ink);background:var(--lg-dense);border-bottom-color:var(--lg-line) }
+
+  .talas-liquid :is(.workspace-frame,.ci-shell,dialog,.crm-modal,.process-modal,.tlogin) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea):not(.glass-search input) {
+    color: var(--lg-ink);
+    background: var(--lg-field);
+    border: 1px solid var(--lg-edge);
+    border-radius: 14px;
+    box-shadow: var(--lg-hairlight);
+    transition: background-color .18s,border-color .18s;
+  }
+  .talas-liquid :is(input,textarea)::placeholder {color:var(--lg-muted);opacity:.85}
+  .talas-liquid :is(input,select,textarea):focus {border-color:var(--lg-focus);background-color:var(--lg-field-selected)}
+  .talas-liquid select option {color:var(--lg-ink);background:var(--lg-sky)}
+  .talas-liquid .ci-tools label input {border:0;box-shadow:none;background:transparent}
+
+  .talas-liquid :is(.workspace-frame,.ci-shell,dialog,.crm-modal,.process-modal,.tlogin) :is(.button,.icon-button,.ci-primary,.ci-side nav button,.ci-mast-actions a,.ci-mast-actions button,.ci-row button,.tlogin-motion-control,.record-pager button,.glass-round,.nav-group-toggle,.nav-child) {
+    border-radius: var(--lg-pill);
+    transition: scale .3s var(--lg-ease), background-color .2s, box-shadow .2s, border-color .2s;
+  }
+  .talas-liquid :is(.workspace-frame .main-content,.ci-content,dialog,.crm-modal,.process-modal) :is(.button,.icon-button,.record-pager button,.ci-row button):not(.primary,.atelier-banner *,.ci-mast *,.danger,.destructive) {
+    background: var(--lg-field);
+    border: 1px solid var(--lg-edge);
+    color: var(--lg-ink);
+    box-shadow: var(--lg-hairlight);
+  }
+  .talas-liquid :is(.workspace-frame,.ci-shell,dialog,.crm-modal,.process-modal,.tlogin) :is(.button.primary,.ci-primary):not(.danger,.destructive) {
+    background: linear-gradient(#ffffff20,transparent 72%),var(--lg-action);
+    border: 1px solid #ffffff58;
+    color: #fff;
+    box-shadow: 0 6px 18px #1b347f3d,inset 0 1px 0 #ffffff60;
+  }
+  .talas-liquid :is(.workspace-frame,.ci-shell,dialog,.crm-modal,.process-modal,.tlogin) :is(button,input,select,textarea,a):focus-visible {
+    outline: 2px solid var(--lg-focus); outline-offset: 3px;
+  }
+  .talas-liquid :is(.atelier-glass-kpi,.aog-quick > button,.aog-quick > a) {
+    transition: scale .3s var(--lg-ease),box-shadow .2s,background-color .2s;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .talas-liquid :is(.glass,.button,.icon-button,.atelier-glass-kpi,.ci-primary,.glass-round,.tlogin-motion-control):not(:disabled):hover {
+      scale: 1.03;
+      box-shadow: 0 12px 36px var(--lg-shadow-color), inset 0 1px 0 #fff9;
+    }
+    .talas-liquid :is(.button.primary,.ci-primary):not(:disabled,.danger,.destructive):hover {background-color:var(--lg-action-hover)}
+    .talas-liquid :is(.button.secondary,.icon-button,.atelier-glass-kpi,.glass):not(:disabled):hover {background-color:var(--lg-frost)}
+  }
+
+  /* Preserve the night sky and enforce its own contrast in either system theme. */
+  .talas-liquid .tlogin {
+    color-scheme: dark;
+    --lg-ink:#f4f7ff;--lg-muted:#cdd9ef;--lg-focus:#cadfff;
+    --lg-edge:#c4daf653;--lg-line:#b4c9ea40;--lg-flash:#e1eaf461;
+    --lg-shadow-color:#03071191;--lg-field:#101c34ad;--lg-field-selected:#1a2743b5;
+    --lg-action:#315384;--lg-action-hover:#40669d;
+  }
+  .talas-liquid .tlogin .app-login {
+    background:linear-gradient(150deg,#d9e7ff23,transparent 65%),rgba(13,22,36,.57);
+    border:1px solid var(--lg-edge);border-radius:var(--lg-radius);box-shadow:var(--lg-shadow);
+  }
+  .talas-liquid .tlogin .app-login :is(h1,p,label) {text-shadow:0 1px 2px #0710229c}
+  .talas-liquid .tlogin .app-login :is(h1,label) {color:var(--lg-ink)}
+  .talas-liquid .tlogin .app-login p:not(.login-error) {color:var(--lg-muted)}
+  .talas-liquid .tlogin .app-login .button.primary {border-radius:var(--lg-pill)}
+
+  /* Legacy printable grids and CAD preview artwork remain readable as paper-like content. */
+  .talas-liquid :is(.quotes-table,.selection-table,.finance-part-list,.email-preview,.queue-image,.part-drawing,.mv-preview,.step-viewer,.company-logo-preview) {
+    color-scheme:light;
+    --ink:#192947;--muted:#405372;
+    --lg-ink:#192947;--lg-muted:#405372;--lg-field:#ffffffa0;--lg-edge:#9aafd266;--lg-focus:#1b4aa4;
+    color:#192947;
+    text-shadow:none;
+  }
+  .talas-liquid :is(.quotes-table,.selection-table,.finance-part-list,.email-preview) {background:#f4f8ffdf}
+  .talas-liquid :is(.quotes-table,.selection-table) :is(td,th) {color:#263851}
+  .talas-liquid .workspace-frame .quotes-table .quote-link {color:#1b4aa4}
+
+  :root[data-site-theme=dark] .talas-liquid :is(.workspace-frame,.ci-content) :is(.notice-item,.compact-offer-button,.ci-empty,.quote-customer-snapshot,.queue-end,.ci-tools label,.glass-fly-label) {color:var(--lg-ink)}
+  :root[data-site-theme=dark] .talas-liquid :is(.workspace-frame,.ci-content) :is(.notice-item:hover,.compact-offer-button:hover,.ci-empty,.quote-customer-snapshot) {background:var(--lg-field)}
+  :root[data-site-theme=dark] .talas-liquid .ci-content :is(.ci-due,.ci-row) {border-color:var(--lg-line)}
+
+  @media (max-width:1000px) {
+    .talas-liquid .workspace-frame .glass-rail[data-compact=true] {-webkit-backdrop-filter:none;backdrop-filter:none}
+    .talas-liquid .workspace-frame .sidebar-scrim {-webkit-backdrop-filter:none;backdrop-filter:none}
+  }
+  @media (max-width:760px) {
+    body.talas-liquid {background-attachment:scroll}
+    .talas-liquid .workspace-frame .topbar {top:4px;margin:5px 5px 0;padding-inline:11px}
+    .talas-liquid .ci-side {margin:8px;height:auto;-webkit-backdrop-filter:none;backdrop-filter:none}
+    .talas-liquid :is(.panel,.aog-panel,.ci-panel,.atelier-glass,.record-filters) {border-radius:20px}
+    .talas-liquid :is(.workspace-frame,.ci-shell,dialog,.crm-modal,.tlogin) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea):not(.glass-search input) {font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .talas-liquid :is(.glass,button,a,input,select,textarea,.atelier-glass-kpi) {transition:none!important;scale:1!important}
+    .talas-liquid .workspace-frame .atelier-glass-kpi::after {animation:none!important;display:none}
+  }
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+    .talas-liquid {--lg-clear:var(--lg-dense);--lg-field:var(--lg-dense);--lg-field-selected:var(--lg-dense)}
+    .talas-liquid :is(.glass,.workspace-frame .topbar,.workspace-frame .sidebar.glass-rail,.ci-side,.tlogin .app-login,dialog[open],.crm-modal,.process-modal,.glass-account-actions) {-webkit-backdrop-filter:none;backdrop-filter:none}
+    .talas-liquid .tlogin .app-login {background:#152239}
+  }
+
+  /* Publication polish: crisp 3D artwork and restrained, readable dashboard motion. */
+  .talas-liquid .workspace-frame .atelier-banner {
+    border:1px solid #7dacf138;
+    box-shadow:0 14px 34px #142c551f,inset 0 1px 0 #ffffff24;
+  }
+  .talas-liquid .workspace-frame .machined-part {
+    filter:drop-shadow(0 18px 18px #08182c66) saturate(1.08) contrast(1.04);
+    image-rendering:auto;
+  }
+  .talas-liquid .workspace-frame .atelier-glass-kpi {
+    position:relative;
+    overflow:hidden;
+  }
+  .talas-liquid .workspace-frame .atelier-glass-kpi::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(115deg,transparent 20%,#ffffff38 42%,transparent 64%);
+    transform:translateX(-130%);
+  }
+  .talas-liquid .workspace-frame .atelier-glass-kpi:nth-child(1)::after {
+    animation:kpi-sheen 7s 1.2s ease-in-out infinite;
+  }
+  .talas-liquid .workspace-frame .aog-track {
+    box-shadow:inset 0 1px 2px #1f4d7a20;
+  }
+  .talas-liquid .workspace-frame .aog-track i {
+    transform-origin:left center;
+    box-shadow:0 2px 7px #315ec14a;
+  }
+  .talas-liquid .workspace-frame .aog-chart button:active {
+    scale:.985;
+  }
+  .talas-liquid .workspace-frame .aog-quick>* {
+    border-radius:16px;
+  }
+  .talas-liquid .workspace-frame .section-identity,
+  .talas-liquid .workspace-frame .atelier-glass-kpi,
+  .talas-liquid .workspace-frame .aog-panel {
+    content-visibility:auto;
+  }
+  @keyframes kpi-sheen {
+    0%,76%,100%{transform:translateX(-130%)}
+    88%{transform:translateX(130%)}
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .talas-liquid .workspace-frame .atelier-glass-kpi:not(:disabled):hover {
+      scale:1.012;
+    }
+  }
+  @media (max-width:650px) {
+    .talas-liquid .workspace-frame .atelier-banner {
+      box-shadow:0 8px 22px #142c551d;
+    }
+    .talas-liquid .workspace-frame .atelier-glass-kpi {
+      min-height:126px;
+    }
+  }
+}

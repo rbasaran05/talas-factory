@@ -1,0 +1,1 @@
+CREATE TABLE machine_shifts(owner TEXT NOT NULL,machine TEXT NOT NULL,day TEXT NOT NULL,minutes INTEGER NOT NULL CHECK(minutes BETWEEN 0 AND 1440),revision INTEGER NOT NULL,actor TEXT NOT NULL,PRIMARY KEY(owner,machine,day));

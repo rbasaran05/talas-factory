@@ -1,0 +1,1 @@
+CREATE TABLE supply_events(owner TEXT NOT NULL,record TEXT NOT NULL,revision INTEGER NOT NULL,id TEXT NOT NULL,actor TEXT NOT NULL,event TEXT NOT NULL,state TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(owner,record,revision),UNIQUE(owner,id));

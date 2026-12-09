@@ -1,0 +1,5 @@
+import {camCycleSchema} from './cam-cycle.ts';import {z} from 'zod';import {pricingSchema} from './pricing-validation.ts';import {lineSchema} from './quote-validation.ts';
+const str=(n=300)=>z.string().max(n),num=z.number().finite();const machine=z.object({hourly:str(),removal:str(),setup:str(),auxiliary:str()});
+export {stepSchema} from './work-step-validation.ts';
+import {stepSchema} from './work-step-validation.ts';
+export const shopInput=z.object({camCycle:camCycleSchema.optional(),id:z.string().uuid(),title:str(150).min(1),line:lineSchema.extend({partNo:str(200),priceSource:z.enum(['manual','estimate','missing'])}),assets:z.array(z.object({id:z.string().uuid(),name:str(250),mime:str(150),size:num.int().min(0).max(60*1024*1024),kind:z.enum(['cad','drawing','thumbnail','geometry']),createdAt:str(100)})).max(100),geometryAssetId:z.string().uuid().nullable(),finishedVolume:num.positive().max(1e9).nullable(),route:z.array(stepSchema).max(50),pricing:pricingSchema,materialIncluded:z.boolean(),notes:str(4000)}).strict();

@@ -1,0 +1,8 @@
+import type {QuoteLine} from './quote-domain.ts';import type {PricingDefaults} from './batch-pricing.ts';
+import {workStep,machineParameters,workshopCost,type WorkStep,type WorkMachine} from './workshop-domain.ts';
+import {quoteRouteData,snapshotQuoteRoute,type QuoteRouteSnapshot} from './quote-route.ts';
+export const ROUTE_CHOICES=[['turn'],['turn','mill'],['turn','five'],['mill'],['mill','turn'],['mill','five'],['five'],['five','turn'],['five','mill']] as const;
+export const ROUTE_LABELS={turn:'Torna',mill:'3 eksen',five:'5 eksen'};
+export type RouteAlternative={id:string;label:string;steps:WorkStep[];plan:QuoteRouteSnapshot;unitTL:number|null;batchTL:number|null;cycleMinutes:number|null;setupMinutes:number|null;removedCm3:number;issues:string[]};
+/** Same geometry, quantity, material, factor and pricing for all nine candidates. No fit/CAM claim. */
+export function routeAlternatives(line:QuoteLine,finished:number,pricing:PricingDefaults,included:boolean):RouteAlternative[]{return ROUTE_CHOICES.map(machines=>{const steps=machines.map((machine,i)=>({...workStep(machine),name:ROUTE_LABELS[machine],...machineParameters(machine,pricing,line.materialId,line.materialFactor),share:String(machines.length===1?100:i===0?70:30)}));const c=workshopCost(quoteRouteData(line,finished,steps,pricing,included));return {id:machines.join('-'),label:machines.map(m=>ROUTE_LABELS[m]).join(' + '),steps,plan:snapshotQuoteRoute(line,finished,steps,pricing),unitTL:c.valid?c.unit:null,batchTL:c.valid?c.total:null,cycleMinutes:c.timeValid?c.cycleMinutes:null,setupMinutes:c.timeValid?c.setupMinutes:null,removedCm3:c.removed,issues:c.issues};});}

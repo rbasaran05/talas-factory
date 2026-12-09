@@ -1,0 +1,5 @@
+import type {CRMApi} from './crm-client.ts';
+import type {Quote,QuoteLine} from './quote-domain.ts';
+import {modelThumbnailFile} from './model-thumbnail.ts';
+export async function createPartThumbnail(line:QuoteLine,api:CRMApi){if(!line.modelAssetId)throw Error('Bu parçada 3B data yok.');const file=await api.file({id:line.modelAssetId,name:line.partNo+'.step',kind:'cad',mime:'application/octet-stream',size:0,createdAt:''});const {importCad}=await import('./cad-import.ts');const model=await importCad(file,'mm');return api.upload(await modelThumbnailFile(model),'thumbnail');}
+export async function quoteImageBytes(quote:Quote,api:CRMApi){const images:Record<string,Uint8Array>={};for(const line of quote.lines){if(!line.thumbnailAssetId)continue;try{const file=await api.file({id:line.thumbnailAssetId,name:'preview.png',kind:'thumbnail',mime:'image/png',size:0,createdAt:''});images[line.id]=new Uint8Array(await file.arrayBuffer());}catch{throw Error(`${line.partNo}: kayıtlı 3B görsel yüklenemedi. PDF oluşturulmadı; bağlantıyı kontrol edip tekrar deneyin.`);}}return images;}

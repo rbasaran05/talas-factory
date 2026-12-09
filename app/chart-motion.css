@@ -1,0 +1,7 @@
+.talas-chart-fill{display:block;flex:none;transform-origin:left center}
+@media screen and (prefers-reduced-motion:no-preference){
+ .talas-chart-fill[data-chart-waiting=true]{transform:scaleX(0)}
+ .talas-chart-fill[data-chart-enter=true]{animation:talas-chart-draw 640ms cubic-bezier(.2,.76,.25,1) var(--chart-delay,0ms) both}
+ @keyframes talas-chart-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media (prefers-reduced-motion:reduce),print{.talas-chart-fill{animation:none!important;transition:none!important;transform:none!important}}

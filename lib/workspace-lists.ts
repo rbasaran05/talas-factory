@@ -1,0 +1,5 @@
+import {RecordError} from './crm-store.ts';
+export function searchText(value:string){const s=value.trim().normalize('NFKC').toLocaleLowerCase('tr-TR').replace(/ı/g,'i');if(s.length>200)throw new RecordError(400,'Arama en fazla 200 karakter olabilir.');return s;}
+export function searchSQL(expression:string){let e=`COALESCE(${expression},'')`;for(const [from,to] of [['İ','i'],['ı','i'],['Ç','ç'],['Ğ','ğ'],['Ö','ö'],['Ş','ş'],['Ü','ü']])e=`replace(${e},'${from}','${to}')`;return `lower(${e})`;}
+export function readListCursor(cursor:string|undefined,scope:string){if(!cursor)return null;try{if(cursor.length>8192)throw Error();const v=JSON.parse(decodeURIComponent(atob(cursor)));if(!Array.isArray(v)||v.length!==3||v[0]!==scope||typeof v[1]!=='string'||v[1].length>100||typeof v[2]!=='string'||v[2].length>200)throw Error();return {at:v[1],id:v[2]};}catch{throw new RecordError(400,'Liste değişti veya sayfalama anahtarı geçersiz. Listeyi yenileyin.');}}
+export function listCursor(scope:string,at:string,id:string){return btoa(encodeURIComponent(JSON.stringify([scope,at,id])));}

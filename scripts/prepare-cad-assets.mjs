@@ -1,0 +1,13 @@
+import {mkdir,copyFile,readdir,cp} from 'node:fs/promises';
+import path from 'node:path';
+const copy=async(from,to)=>{await mkdir(path.dirname(to),{recursive:true});await copyFile(from,to);};
+for(const name of ['occt-import-js.js','occt-import-js.wasm'])await copy(`node_modules/occt-import-js/dist/${name}`,`public/vendor/occt/${name}`);
+await copy('node_modules/occt-import-js/LICENSE.md','public/vendor/occt/LICENSE.md');
+await copy('node_modules/tesseract.js/dist/worker.min.js','public/vendor/ocr/worker.min.js');
+for(const name of await readdir('node_modules/tesseract.js-core'))if(name.endsWith('.wasm')||name.endsWith('.wasm.js'))await copy(`node_modules/tesseract.js-core/${name}`,`public/vendor/ocr/core/${name}`);
+for(const lang of ['eng','tur'])await copy(`node_modules/@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`,`public/vendor/ocr/lang/${lang}.traineddata.gz`);
+await copy('node_modules/tesseract.js-core/LICENSE','public/vendor/ocr/LICENSE');
+await copy('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/vendor/pdf/pdf.worker.min.mjs');
+await copy('node_modules/pdfjs-dist/LICENSE','public/vendor/pdf/LICENSE');
+for(const directory of ['wasm','standard_fonts'])await cp(`node_modules/pdfjs-dist/${directory}`,`public/vendor/pdf/${directory}`,{recursive:true});
+console.log('CAD, PDF and OCR assets prepared on the same origin.');

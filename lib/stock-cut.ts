@@ -1,0 +1,6 @@
+import {stockBounds,stockVolume,type Stock} from './manufacturing.ts';
+export type StockCut={axis:0|1|2;position:number;side:'positive'|'negative';confirmed:boolean};
+/** A planar stock offcut only. It is not a boolean cut of the CAD solid or a CAM path. */
+export function stockCutInfo(stock:Stock,cut:StockCut,partDimensions?:[number,number,number]){const bounds=stockBounds(stock),plane=(cut.position-.5)*bounds[cut.axis],positive=cut.side==='positive',fraction=positive?1-cut.position:cut.position,dimensions=[...bounds] as [number,number,number];dimensions[cut.axis]*=fraction;const center:[number,number,number]=[0,0,0];center[cut.axis]=(positive?1:-1)*(bounds[cut.axis]-dimensions[cut.axis])/2;let volume=stockVolume(stock)*fraction;
+ if(stock.shape==='round'&&cut.axis!==stock.axis){const r=stock.diameter/2,d=positive?plane:-plane,a=Math.max(-r,Math.min(r,d));volume=(r*r*Math.acos(a/r)-a*Math.sqrt(Math.max(0,r*r-a*a)))*stock.length/1000;}
+ const mayIntersectPart=!!partDimensions&&(positive?plane<partDimensions[cut.axis]/2:plane>-partDimensions[cut.axis]/2);const other=[0,1,2].filter(a=>a!==cut.axis);return {volume,plane,dimensions,center,mayIntersectPart,wireLength:bounds[other[0]],wireHeight:bounds[other[1]]};}

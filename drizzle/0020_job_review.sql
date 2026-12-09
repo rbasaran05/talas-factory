@@ -1,0 +1,1 @@
+CREATE TABLE job_review(owner TEXT NOT NULL,job TEXT NOT NULL,kind TEXT NOT NULL,revision INTEGER NOT NULL,data TEXT NOT NULL,actor TEXT NOT NULL,PRIMARY KEY(owner,job,kind));

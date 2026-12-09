@@ -1,0 +1,7 @@
+import {materialById} from './materials.ts';
+import {parseDecimal} from './cost-model.ts';
+export type CuttingProfile={vc:string;ap:string;fn:string;diameter:string;teeth:string;fz:string;ae:string};
+export type CuttingLibrary=Record<string,Partial<Record<'turn'|'mill'|'five',CuttingProfile>>>;
+export function seedCutting(id:string,machine:'turn'|'mill'|'five',factor?:number,referenceQ?:number):CuttingProfile{const f=factor??materialById(id)?.factor??1;return {vc:String(Number(((machine==='turn'?(referenceQ??25)/.2:(referenceQ??(machine==='mill'?18:12))*Math.PI*12/((machine==='mill'?3:2)*5*4*.06))/f).toFixed(4))),ap:machine==='turn'?'1':machine==='mill'?'3':'2',fn:'0.2',diameter:'12',teeth:'4',fz:'0.06',ae:'5'};}
+export function cuttingResult(p:CuttingProfile,machine:'turn'|'mill'|'five'){const n=(k:keyof CuttingProfile)=>parseDecimal(p[k]),vc=n('vc'),ap=n('ap');if(!(vc>0&&ap>0))return {q:NaN,rpm:NaN,feed:NaN};if(machine==='turn'){const fn=n('fn');return {q:fn>0?vc*ap*fn:NaN,rpm:NaN,feed:NaN};}const d=n('diameter'),z=n('teeth'),fz=n('fz'),ae=n('ae'),rpm=1000*vc/(Math.PI*d),feed=rpm*z*fz;return {q:d>0&&Number.isInteger(z)&&z>0&&fz>0&&ae>0&&ae<=d?ap*ae*feed/1000:NaN,rpm,feed};}
+export function materialRemoval(library:CuttingLibrary|undefined,id:string,machine:'turn'|'mill'|'five',factor:number){return cuttingResult(library?.[id]?.[machine]??seedCutting(id,machine,factor),machine).q;}

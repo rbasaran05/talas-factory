@@ -1,0 +1,1 @@
+CREATE TABLE ciro_entries(owner TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,actor TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(owner,id));

@@ -1,0 +1,3 @@
+import {z} from 'zod';
+const str=(n=300)=>z.string().max(n),num=z.number().finite();
+export const stepSchema=z.object({id:z.string().uuid(),name:str().min(1),machine:z.enum(['turn','mill','five','wire','edm','grind','custom']),mode:z.enum(['volume','time','wireArea']),share:str(),removal:str(),minutes:str(),wireLength:str(),wireHeight:str(),areaSpeed:str(),setup:str(),auxiliary:str(),hourly:str(),notes:str(1000),lossKind:z.enum(['chip','solid','none']).optional(),separation:z.object({axis:z.union([z.literal(0),z.literal(1),z.literal(2)]),position:num.min(0).max(1),side:z.enum(['positive','negative']),confirmed:z.boolean()}).strict().optional()}).strict();

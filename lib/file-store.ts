@@ -1,0 +1,4 @@
+const DB='talas-files-v2';
+async function openDB(){return new Promise<IDBDatabase>((resolve,reject)=>{const request=indexedDB.open(DB,1);request.onupgradeneeded=()=>request.result.createObjectStore('files');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
+export async function saveLocalFile(key:string,file:File|null){const db=await openDB();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('files','readwrite');if(file)tx.objectStore('files').put(file,key);else tx.objectStore('files').delete(key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}finally{db.close();}}
+export async function readLocalFile(key:string):Promise<File|null>{const db=await openDB();try{return await new Promise((resolve,reject)=>{const req=db.transaction('files').objectStore('files').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}finally{db.close();}}

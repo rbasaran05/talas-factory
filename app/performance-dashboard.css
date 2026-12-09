@@ -1,0 +1,73 @@
+.perf-page{
+ --perf-base:#f2f6fc;--perf-card:#fff;--perf-faint:#e7edf6;--perf-line:#ced9e8;
+ --perf-plan:#3869b5;--perf-actual:#087769;--perf-ink:#172d49;--perf-muted:#4d627e;--perf-active:#23496f;
+ display:grid;gap:14px
+}
+:root[data-site-theme=dark] .perf-page{
+ --perf-base:#152234;--perf-card:#1b283a;--perf-faint:#26364c;--perf-line:#41536c;
+ --perf-plan:#98bfff;--perf-actual:#67dbbd;--perf-ink:#edf5ff;--perf-muted:#bdcce0;--perf-active:#b7d3fa
+}
+.perf-page .perf-hero{
+ display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+ border:1px solid #34567d;border-radius:16px;padding:clamp(16px,2.2vw,25px);color:#fff;
+ background:linear-gradient(115deg,#142840,#213e60 72%,#2b527b);
+ box-shadow:0 10px 26px #101f3420
+}
+.talas-liquid .workspace-frame .perf-page .perf-hero :is(h1,p,.perf-eyebrow,.perf-hero-tag){color:#f3f7ff;text-shadow:none}
+.perf-hero h1{font-size:clamp(1.7rem,3.3vw,2.8rem);line-height:1.13;letter-spacing:-.04em;margin:.3em 0 .18em}
+.perf-hero p{font-size:.94rem;margin:0;max-width:58ch}
+.perf-eyebrow,.perf-hero-tag{display:inline-flex;align-items:center;gap:7px;line-height:1.4;font-size:.81rem;font-weight:680}
+.perf-hero-tag{background:#0d203960;border:1px solid #a7c4e381;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.perf-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px}
+.perf-units,.perf-range{display:flex;align-items:center;flex-wrap:wrap;gap:4px;background:var(--perf-card);border:1px solid var(--perf-line);border-radius:10px;padding:4px}
+.talas-liquid .workspace-frame .perf-page :is(.perf-units,.perf-range) button{min-height:38px;padding:5px 11px;border-radius:7px;color:var(--perf-muted);font-size:.86rem;font-weight:650;white-space:nowrap}
+.talas-liquid .workspace-frame .perf-page :is(.perf-units,.perf-range) button:hover{background:var(--perf-faint);color:var(--perf-ink)}
+.talas-liquid .workspace-frame .perf-page :is(.perf-units,.perf-range) button[aria-pressed=true]{background:var(--perf-active);color:var(--perf-card)}
+.perf-filters .button{min-height:40px}
+.perf-filter-label{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--perf-ink);font-weight:700;font-size:.9rem}
+.perf-content{display:grid;gap:14px}
+.perf-scope,.perf-section-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--perf-muted);font-size:.87rem}
+.perf-scope{padding:8px 10px;background:var(--perf-base);border:1px solid var(--perf-line);border-radius:8px}
+.perf-loading{min-height:55px}
+.perf-section-title{margin:5px 0 -5px;justify-content:space-between}
+.talas-liquid .workspace-frame .perf-page .perf-section-title h2{font-size:1.02rem;font-weight:750;color:var(--perf-ink)}
+.perf-kpis,.perf-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));gap:12px}
+.perf-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.perf-chart:only-child,.perf-chart[data-featured=true]{grid-column:1/-1}
+.talas-liquid .workspace-frame .perf-page :is(.perf-kpi,.perf-chart,.perf-method){
+ background:var(--perf-card);color:var(--perf-ink);border:1px solid var(--perf-line);border-radius:12px;
+}
+.perf-kpi{--perf-tone:var(--perf-plan);padding:15px 16px;display:grid;gap:6px;min-width:0;align-content:start}
+.perf-kpi[data-tone=purple]{--perf-tone:#6b5ca0}
+.perf-kpi[data-tone=green]{--perf-tone:var(--perf-actual)}
+.perf-kpi[data-tone=amber]{--perf-tone:#805c28}
+:root[data-site-theme=dark] .perf-kpi[data-tone=purple]{--perf-tone:#cec1ff}
+:root[data-site-theme=dark] .perf-kpi[data-tone=amber]{--perf-tone:#f0ca88}
+.perf-kpi>svg{width:37px;height:37px;padding:8px;border-radius:8px;background:var(--perf-base);color:var(--perf-tone)}
+.talas-liquid .workspace-frame .perf-page .perf-kpi h2{color:var(--perf-ink);font-size:.9rem;font-weight:680}
+.perf-kpi strong{font-size:clamp(1.35rem,2.05vw,2.15rem);font-variant-numeric:tabular-nums;letter-spacing:-.03em;overflow-wrap:anywhere}
+.talas-liquid .workspace-frame .perf-page :is(.perf-kpi small,.perf-chart p,.perf-method p,.perf-missing){color:var(--perf-muted);font-size:.87rem}
+.perf-chart,.perf-method{padding:clamp(14px,2vw,22px);min-width:0}
+.perf-chart-head{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.talas-liquid .workspace-frame .perf-page :is(.perf-chart,.perf-method) h2{color:var(--perf-ink);font-weight:730;font-size:1.06rem;margin:0 0 3px}
+.perf-metric-unit{color:var(--perf-muted);background:var(--perf-base);font-size:.76rem;font-weight:650;border-radius:6px;padding:4px 7px;white-space:nowrap}
+.perf-chart ul{display:grid;gap:10px;padding:0;margin:13px 0 0;list-style:none}
+.perf-chart li{display:grid;grid-template-columns:minmax(56px,95px) minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid var(--perf-line);padding-top:10px}
+.perf-chart li>strong{font-size:.81rem}
+.perf-legend{margin-top:12px;display:flex;gap:7px 15px;flex-wrap:wrap}
+.perf-legend>span{font-size:.8rem;display:flex;align-items:center;gap:6px;color:var(--perf-muted)}
+.perf-legend>span::before{content:"";width:9px;height:9px;display:inline-block;border-radius:2px;background:var(--perf-series)}
+.perf-chart [data-color=plan]{--perf-series:var(--perf-plan)}
+.perf-chart [data-color=actual]{--perf-series:var(--perf-actual)}
+.perf-pair{display:grid;gap:3px}
+.perf-bar{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) max(3.4rem,22%);gap:7px}
+.perf-track{height:9px;border-radius:999px;background:var(--perf-faint);overflow:hidden}
+.perf-track>.talas-chart-fill{height:100%;border-radius:inherit;background:var(--perf-series)}
+.perf-bar>small{font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--perf-ink);text-align:right;overflow-wrap:anywhere}
+.perf-chart-empty{min-height:84px;display:grid;align-content:center;padding:10px 13px;margin-top:14px;border:1px dashed var(--perf-line);border-radius:8px;background:var(--perf-base)}
+.perf-method{display:flex;gap:11px;align-items:start}
+.perf-method>svg{flex:none;margin-top:2px;color:var(--perf-plan)}
+.perf-method p+p{margin-top:7px}
+@media(max-width:880px){.perf-charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.perf-page .perf-hero{display:grid;justify-items:start;gap:12px}.perf-chart li{grid-template-columns:minmax(0,1fr)}}
+@media print{.perf-hero,.perf-scope,.perf-kpi,.perf-chart,.perf-method{color:#132034!important;break-inside:avoid}.perf-hero{background:#fff!important}.perf-page .perf-hero *{color:#132034!important}}

@@ -1,0 +1,66 @@
+/* One night sky behind the complete authentication view. */
+.tlogin{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate;margin:0;max-width:none;padding:0;background:#080d15;color:#f0f3f8}
+.tlogin-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 23% 33%,#253543bd,transparent 37%),radial-gradient(ellipse at 87% 66%,#453229ad,transparent 35%),radial-gradient(ellipse at 50% 104%,#18283a,transparent 65%),#080d15}
+.tlogin-stars{position:absolute;inset:0;width:100%;height:100%}
+.tlogin-orbit{position:absolute;inset:0;--orbit-x:39%;--orbit-y:32%;--phase:54%;--lap:105s}
+.tlogin-orbit::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--orbit-x)*2);height:calc(var(--orbit-y)*2);translate:-50% -50%;border:1px solid #b9c9d013;border-radius:50%}
+.tlogin-planet{position:absolute;left:13%;top:34%;width:var(--size);aspect-ratio:1;translate:-50% -50%}
+.tlogin-orbit-copper{--size:clamp(104px,21vw,290px)}
+.tlogin-orbit-saturn{--orbit-x:41%;--orbit-y:24%;--phase:4%;--lap:135s;--size:clamp(88px,14vw,210px)}
+.tlogin-orbit-saturn .tlogin-planet{left:89%;top:58%}
+.tlogin-orbit-moon{--orbit-x:32%;--orbit-y:39%;--phase:80%;--lap:74s;--size:clamp(26px,4vw,60px)}
+.tlogin-orbit-moon .tlogin-planet{left:59%;top:13%}
+@supports(offset-path:ellipse(39% 32% at 50% 50%)){
+ .tlogin-planet{left:0!important;top:0!important;translate:none;offset-path:ellipse(var(--orbit-x) var(--orbit-y) at 50% 50%);offset-distance:var(--phase);offset-rotate:0deg;animation:tlogin-revolve var(--lap) linear infinite}
+}
+@keyframes tlogin-revolve{from{offset-distance:var(--phase)}to{offset-distance:calc(100% + var(--phase))}}
+.tlogin[data-pause=true] .tlogin-planet{animation-play-state:paused}
+.tlogin-sphere{display:block;width:100%;height:100%;border-radius:50%;position:relative;z-index:1;box-shadow:inset 5px 3px 13px #f4e2bb40,0 0 36px #cca27a17;
+ background:radial-gradient(ellipse at 24% 20%,#ffddab3b,transparent 56%),radial-gradient(ellipse at 24% 17%,transparent 19%,#251a2060 57%,#0c111d 93%),repeating-linear-gradient(158deg,#a86549 1%,#c6916e 9%,#e4b492 13%,#a36d58 20%,#7c5049 24%,#a86549 31%)}
+.tlogin-orbit-saturn .tlogin-sphere{background:radial-gradient(ellipse at 29% 22%,transparent 16%,#46373771 59%,#0c111a 96%),repeating-linear-gradient(152deg,#b9a68c 1%,#dbc5a3 8%,#ad977e 13%,#9d8372 18%,#c7af90 24%,#b9a68c 29%)}
+.tlogin-orbit-saturn .tlogin-planet::before,.tlogin-orbit-saturn .tlogin-planet::after{content:"";position:absolute;inset:29% -36%;border:clamp(4px,1vw,14px) double #c8b29c8a;border-radius:50%;rotate:-23deg}
+.tlogin-orbit-saturn .tlogin-planet::after{z-index:2;clip-path:inset(50% 0 0)}
+.tlogin-orbit-moon .tlogin-sphere{box-shadow:inset 2px 2px 5px #d7e5f66c,0 0 24px #9eb5d933;background:radial-gradient(ellipse at 28% 20%,#d3e1ed 0%,#7b91a9 37%,#324457 63%,#0c1725 94%)}
+.tlogin-head,.tlogin-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(12px,2vw,25px) clamp(17px,4vw,64px)}
+.tlogin-wordmark,.tlogin-origin{display:flex;align-items:center;gap:10px}
+.tlogin-wordmark strong{font-size:1.45rem;letter-spacing:.105em;font-weight:780;color:#f4f6fa}
+.tlogin-mark{width:17px;height:17px;flex:none;display:inline-block;border:3px solid #d1bdab;border-radius:4px 1px 4px 1px;rotate:-12deg}
+.tlogin-product{border-inline-start:1px solid #a2aec454;padding-inline-start:11px;font-size:.8rem;color:#c0cada}
+.tlogin-origin{white-space:nowrap;font-size:.8rem;color:#d2d9e3}
+.tlogin-origin svg{flex:none}
+.tlogin-form-slot{display:grid;place-items:center;min-width:0;padding:14px clamp(16px,4vw,32px)}
+.tlogin .app-login{width:100%;min-width:0;max-width:415px;margin:0;padding:clamp(23px,4.2vw,38px);background:#121b27f7;border:1px solid #465468;border-radius:14px;box-shadow:0 24px 65px #03071172;animation:none;color:#f1f4f8}
+.tlogin .app-login h1{color:#f3f6fa;font-size:clamp(1.62rem,3vw,2rem);line-height:1.14;letter-spacing:-.035em;margin:0 0 8px;font-weight:720}
+.tlogin .app-login p,.tlogin .app-login small{color:#c0ccdb;font-size:.9rem;line-height:1.55}
+.tlogin .app-login form{gap:13px;margin:22px 0 0}
+.tlogin .app-login label{color:#e5ebf4;font-size:.875rem;font-weight:640}
+.tlogin .app-login input{border:1px solid #697d96;border-radius:6px;background:#0b1320;color:#f3f6fa;font-size:16px;min-height:45px}
+.tlogin .app-login input:focus{outline:2px solid #c9dbfa;outline-offset:2px}
+.tlogin .app-login .button.primary{margin-top:4px;background:#e3eaf3;color:#132033;border:1px solid #e3eaf3;border-radius:6px;min-height:46px;text-align:center}
+.tlogin .app-login .button.primary:hover:not(:disabled){background:#fff}
+.tlogin .app-login .text-button{margin-top:13px;color:#c7daff}
+.tlogin .app-login .login-error{color:#ffdae0;background:#48252f;border:1px solid #a66073;border-radius:6px;padding:8px 10px}
+.tlogin .app-login button:focus-visible,.tlogin-motion-control:focus-visible{outline:2px solid #c9dbfa;outline-offset:3px}
+.tlogin-motion-control{display:grid;place-items:center;border:1px solid #8495ad;border-radius:50%;width:44px;height:44px;background:#101927;color:#e9eef6;cursor:pointer}
+.tlogin-motion-control:hover{background:#243449}
+@media(max-width:620px){
+ .tlogin-sky{background:radial-gradient(ellipse at 4% 18%,#35434a99,transparent 30%),radial-gradient(ellipse at 100% 82%,#4e3b2dab,transparent 32%),#080d15}
+ .tlogin-orbit-copper{--orbit-x:49%;--orbit-y:38%;--phase:69%}
+ .tlogin-orbit-saturn{--orbit-x:46%;--orbit-y:40%;--phase:15%}
+ .tlogin-orbit-moon{--orbit-x:39%;--orbit-y:43%;--phase:89%}
+ .tlogin-orbit-copper .tlogin-planet{left:26%;top:15%}
+ .tlogin-orbit-saturn .tlogin-planet{left:77%;top:83%}
+}
+@media(max-width:365px){.tlogin-product{display:none}}
+@media(prefers-reduced-motion:reduce){.tlogin-planet{animation:none}.tlogin-motion-control{visibility:hidden}}
+
+/* Carry the violet halo into the work area without changing module status colors. */
+.workspace-frame .main-content{position:relative;isolation:isolate}
+.workspace-frame .main-content::before{content:"";pointer-events:none;position:absolute;inset:0 0 auto;height:min(70vw,560px);z-index:-1;background:radial-gradient(ellipse at 84% 4%,#aa85fc33,transparent 56%),radial-gradient(ellipse at 18% 10%,#e1c5ff55,transparent 43%);mask-image:linear-gradient(#000,transparent 88%);animation:tlogin-workspace-glow 18s ease-in-out infinite alternate}
+@keyframes tlogin-workspace-glow{from{opacity:.55}to{opacity:1}}
+@media(hover:hover){
+ .workspace-frame .atelier-content :is(.atelier-glass-kpi,.notice-item,.compact-offer-button,.dash-shortcut){transition:translate .22s ease,box-shadow .22s ease,border-color .22s ease}
+ .workspace-frame .atelier-content :is(.atelier-glass-kpi,.notice-item,.compact-offer-button,.dash-shortcut):hover{translate:0 -2px}
+}
+@media(prefers-reduced-motion:reduce){.workspace-frame .main-content::before{animation:none}.workspace-frame .atelier-content :is(.atelier-glass-kpi,.notice-item,.compact-offer-button,.dash-shortcut){transition:none;translate:none!important}}
+@media print{.workspace-frame .main-content::before{display:none}}
